@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoneyHookCrochets</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff8f0, #ffe7b3, #d4a373);
+    color: #5c3a21;
+}
+header {
+    background: linear-gradient(90deg, #d4a373, #f4e1c1);
+    text-align: center;
+    padding: 30px 0;
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    color: #5c3a21;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+nav {
+    display: flex;
+    justify-content: center;
+    background: #c68642;
+    padding: 12px 0;
+}
+nav a {
+    color: #fff8e7;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+nav a:hover { color: #ffe9b5; }
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h2 { text-align: center; font-family: 'Pacifico', cursive; color: #7a4a28; margin-bottom: 10px; }
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+    align-items: start;
+}
+.card {
+    background: #fff4e0;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #c68642;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+}
+.card img {
+    width: 100%;
+    height: calc(100%*0,8);
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+.card button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 10px 15px;
+    border: none;
+    background: #c68642;
+    color: #fff8e7;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.card button:hover { background: #d4a373; }
+
+section p { text-align: center; font-size: 1.1em; margin: 10px 0; }
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #c68642;
+    color: #fff8e7;
+    margin-top: 40px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>HoneyHookCrochets</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<!-- Home Section -->
+<div class="container" id="home">
+    <h2>Welcome to HoneyHookCrochets!</h2>
+    <p>Handmade crochet treasures crafted with love 💛</p>
+    <p>From keychains to cozy clothes, every item is made with care and creativity.</p>
+    <p>Perfect gifts for loved ones 🎁 or a special treat for yourself ✨</p>
+</div>
+
+<!-- Products Section -->
+<div class="container" id="products">
+    <h2>Our Products</h2>
+
+    <!-- Keychains -->
+    <h3>Keychains</h3>
+    <div class="products">
+        <div class="card">
+            <img src="images/keychain1.jpg" alt="Keychain 1">
+            <h3>Keychain 1</h3>
+            <p>Mini crochet keychain 🔑</p>
+            <p>₹99</p>
+            <button onclick="addToCart('Keychain 1', 99, 'images/keychain1.jpg')">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/keychain2.jpg" alt="Keychain 2">
+            <h3>Keychain 2</h3>
+            <p>Cute and colorful 🎀</p>
+            <p>₹120</p>
+            <button onclick="addToCart('Keychain 2', 120, 'images/keychain2.jpg')">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Dolls -->
+    <h3>Dolls</h3>
+    <div class="products">
+        <div class="card">
+            <img src="images/doll1.jpg" alt="Doll 1">
+            <h3>Doll 1</h3>
+            <p>Handmade crochet doll 🧸</p>
+            <p>₹250</p>
+            <button onclick="addToCart('Doll 1', 250, 'images/doll1.jpg')">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/doll2.jpg" alt="Doll 2">
+            <h3>Doll 2</h3>
+            <p>Soft and adorable 💖</p>
+            <p>₹300</p>
+            <button onclick="addToCart('Doll 2', 300, 'images/doll2.jpg')">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Bags -->
+    <h3>Bags</h3>
+    <div class="products">
+        <div class="card">
+            <img src="images/bag1.jpg" alt="Bag 1">
+            <h3>Bag 1</h3>
+            <p>Handmade crochet bag 👜</p>
+            <p>₹400</p>
+            <button onclick="addToCart('Bag 1', 400, 'images/bag1.jpg')">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/bag2.jpg" alt="Bag 2">
+            <h3>Bag 2</h3>
+            <p>Stylish & colorful 🎨</p>
+            <p>₹450</p>
+            <button onclick="addToCart('Bag 2', 450, 'images/bag2.jpg')">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Clothes -->
+    <h3>Clothes</h3>
+    <div class="products">
+        <div class="card">
+            <img src="images/clothes1.jpg" alt="Clothes 1">
+            <h3>Clothes 1</h3>
+            <p>Handmade crochet sweater 🧥</p>
+            <p>₹350</p>
+            <button onclick="addToCart('Clothes 1', 350, 'images/clothes1.jpg')">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/clothes2.jpg" alt="Clothes 2">
+            <h3>Clothes 2</h3>
+            <p>Cozy crochet cardigan 🌸</p>
+            <p>₹400</p>
+            <button onclick="addToCart('Clothes 2', 400, 'images/clothes2.jpg')">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Bouquets -->
+    <h3>Bouquets</h3>
+    <div class="products">
+        <div class="card">
+            <img src="images/bouquet1.jpg" alt="Bouquet 1">
+            <h3>Bouquet 1</h3>
+            <p>Handmade flower bouquet 🌷</p>
+            <p>₹200</p>
+            <button onclick="addToCart('Bouquet 1', 200, 'images/bouquet1.jpg')">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="images/bouquet2.jpg" alt="Bouquet 2">
+            <h3>Bouquet 2</h3>
+            <p>Bright & colorful 🌸</p>
+            <p>₹250</p>
+            <button onclick="addToCart('Bouquet 2', 250, 'images/bouquet2.jpg')">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- About Me Section -->
+<div class="container" id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am the creator of HoneyHookCrochets. I love making handmade crochet items that bring joy and warmth to every home.</p>
+    <p>At sixteen, I’ve realized that the best things in life aren’t actually bought—they’re made. What started with a single YouTube tutorial and a stray ball of yarn has turned into my favorite way to find myself.</p>
+    <p>I’m not doing this for the business side of things; I’m doing it for the pure joy of creating. Every piece you see comes from hours of "trial and error," self-taught stitches, and honestly, a whole lot of heart. When you hold something I’ve made, you’re holding more than just yarn—you’re holding all the tiny moments of dedication and the happiness I find in every single loop.</p>
+</div>
+
+
+<!-- Contact Section -->
+<p>📩 Contact us at: 
+<a href="https://mail.google.com/mail/?view=cm&to=honeyhookcrochets@gmail.com">
+Email Me
+</a>
+
+
+
+<footer>&copy; 2026 HoneyHookCrochets</footer>
+
+<script>
+function addToCart(name, price, image){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if(existingItem){
+        existingItem.quantity += 1;
+    } else {
+        cart.push({name, price, image, quantity:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount(); // update number
+
+    alert(name + " added to cart 🛒");
+}
+
+function updateCartCount(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+    let count = 0;
+    cart.forEach(item => {
+        count += item.quantity;
+    });
+
+    let cartElement = document.getElementById("cart-count");
+    if(cartElement){
+        cartElement.textContent = count;
+    }
+}
+
+// run when page loads
+window.onload = function(){
+    updateCartCount();
+}
+</script>
+
+</body>
+</html>

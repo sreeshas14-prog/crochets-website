@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #fff8f0, #ffe7b3);
+    text-align: center;
+    color: #5c3a21;
+}
+
+li {
+    background: #fff4e0;
+    margin: 15px auto;
+    padding: 15px;
+    width: 320px;
+    border-radius: 10px;
+}
+
+li img {
+    width: 80px;
+    border-radius: 10px;
+}
+
+button {
+    margin: 5px;
+    padding: 6px 12px;
+    border: none;
+    background: #c68642;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #7a4a28;
+}
+
+.remove-btn {
+    background: red;
+}
+
+/* FORM STYLE */
+#orderForm input,
+#orderForm textarea,
+#orderForm select {
+    width: 90%;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 6px;
+    border: 1px solid #c68642;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Your Cart 🛒</h1>
+
+<ul id="cartItems"></ul>
+<h2 id="total"></h2>
+
+<button onclick="openForm()">Place Order 🛍️</button>
+
+<!-- ORDER FORM POPUP -->
+<div id="orderForm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+
+  <div style="background:#fff; width:90%; max-width:400px; margin:80px auto; padding:20px; border-radius:10px; text-align:center;">
+    
+    <h2>Place Your Order 💛</h2>
+
+    <!-- ✅ WORKING FORM -->
+    <form id="orderFormReal" name="order-form" method="POST" data-netlify="true" action="success.html">
+
+      <input type="hidden" name="form-name" value="order-form">
+
+      <input type="text" name="name" placeholder="Your Name" required><br><br>
+
+      <textarea name="address" placeholder="Your Address" required></textarea><br><br>
+
+      <select name="reason">
+        <option>Gift for myself</option>
+        <option>Gift for family</option>
+        <option>For someone special 💖</option>
+      </select><br><br>
+
+      <select name="payment" required>
+        <option value="">Select Payment Method</option>
+        <option>Cash on Delivery 💵</option>
+        <option>UPI 📱</option>
+        <option>Bank Transfer 🏦</option>
+      </select><br><br>
+
+      <textarea name="message" placeholder="Additional Message"></textarea><br><br>
+
+      <!-- hidden cart data -->
+      <input type="hidden" name="cartData" id="cartData">
+
+      <button type="submit">Submit</button>
+      <button type="button" onclick="closeForm()">Cancel</button>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart(){
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+    let total = 0;
+
+    for(let i = 0; i < cart.length; i++){
+        let item = cart[i];
+
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <img src="${item.image}"><br>
+            <strong>${item.name}</strong><br>
+            ₹${item.price} x ${item.quantity}<br>
+
+            <button onclick="changeQty(${i}, 1)">➕</button>
+            <button onclick="changeQty(${i}, -1)">➖</button>
+            <br>
+            <button class="remove-btn" onclick="removeItem(${i})">❌ Remove</button>
+        `;
+
+        list.appendChild(li);
+
+        total += item.price * item.quantity;
+    }
+
+    document.getElementById("total").textContent = "Total: ₹" + total;
+}
+
+function changeQty(index, value){
+    cart[index].quantity += value;
+
+    if(cart[index].quantity <= 0){
+        cart.splice(index, 1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function removeItem(index){
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function openForm(){
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+    document.getElementById("orderForm").style.display = "block";
+}
+
+function closeForm(){
+    document.getElementById("orderForm").style.display = "none";
+}
+
+/* ✅ attach cart data before submit */
+document.getElementById("orderFormReal").addEventListener("submit", function() {
+    let cartText = "";
+
+    cart.forEach(item => {
+        cartText += item.name + " x " + item.quantity + " (₹" + item.price + ")\n";
+    });
+
+    document.getElementById("cartData").value = cartText;
+});
+
+displayCart();
+</script>
+
+</body>
+</html>
